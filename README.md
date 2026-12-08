@@ -148,5 +148,5 @@ await apiRequest("/tasks?id=eq.1", {
 
 ## Pull Requests
 
-- Partner's Pull Request to this repository (statistics page): ADD_LINK
-- My Pull Request to my partner's repository (statistics page): ADD_LINK
+- Partner's Pull Request to this repository (statistics page): https://github.com/vistula-team-project-71604/vistula-task-manager-extended/pull/1
+- My Pull Request to my partner's repository (statistics page): https://github.com/vistula-team-project-72661/vistula-task-manager-extended/pull/1
