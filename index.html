@@ -3,38 +3,105 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task Manager</title>
+    <title>Task Manager Extended</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>Task Manager</h1>
+    <h1>Task Manager Extended</h1>
 
-    <p>Student ID: <span id="student-id">71604</span></p>
+    <p class="subtitle">Student ID: <span id="student-id">71604</span></p>
 
-    <form id="task-form">
-        <input
-            type="text"
-            id="task-title"
-            placeholder="Task title"
-            required
-        >
+    <nav class="top-links">
+        <a href="statistics.html" id="statistics-link">Statistics</a>
+        <a href="info.json">info.json</a>
+    </nav>
 
-        <textarea
-            id="task-description"
-            placeholder="Task description"
-        ></textarea>
+    <!-- ===== Categories ===== -->
+    <section class="panel">
+        <h2>Categories</h2>
 
-        <button type="submit" id="task-submit">Add Task</button>
-    </form>
+        <ul id="category-list"></ul>
+
+        <form id="category-form" class="inline-form">
+            <input
+                type="text"
+                id="category-name"
+                placeholder="New category name"
+                required
+            >
+            <button type="submit" id="category-submit">Add Category</button>
+        </form>
+    </section>
+
+    <!-- ===== Add / edit task ===== -->
+    <section class="panel">
+        <h2 id="task-form-title">Add Task</h2>
+
+        <form id="task-form">
+            <input
+                type="text"
+                id="task-title"
+                placeholder="Task title"
+                required
+            >
+
+            <textarea
+                id="task-description"
+                placeholder="Task description (optional)"
+            ></textarea>
+
+            <select id="task-category" required>
+                <option value="">Select category</option>
+            </select>
+
+            <div class="form-buttons">
+                <button type="submit" id="task-submit">Add Task</button>
+                <button type="button" id="cancel-edit" class="secondary" hidden>
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- ===== Filters ===== -->
+    <section class="panel">
+        <h2>Tasks</h2>
+
+        <div class="filters">
+            <label>
+                Category
+                <select id="filter-category">
+                    <option value="">All categories</option>
+                </select>
+            </label>
+
+            <label>
+                Status
+                <select id="filter-status">
+                    <option value="">All</option>
+                    <option value="false">Incomplete</option>
+                    <option value="true">Completed</option>
+                </select>
+            </label>
+
+            <button type="button" id="reset-filters" class="secondary">
+                Reset filters
+            </button>
+        </div>
+
+        <!-- Shows the REST request used to load the list (useful for the demonstration) -->
+        <p id="api-request"></p>
+    </section>
 
     <p id="status-message"></p>
 
     <div id="task-list"></div>
 
-    <a href="contribution.html" id="contribution-link">
-        Team Contribution
-    </a>
+    <footer>
+        <a href="statistics.html">Statistics</a>
+        <a href="contribution.html" id="contribution-link">Team Contribution (Assignment 1)</a>
+    </footer>
 
     <script src="app.js"></script>
 </body>
